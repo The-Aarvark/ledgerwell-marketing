@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LedgerWell - Trust, Verified</title>
+    <meta name="description" content="Production-ready trade verification infrastructure that unlocks finance for African commerce. African trade, blockchain-verified.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --trust-blue: #1E40AF;
+            --trust-blue-light: #3B82F6;
+            --verification-green: #059669;
+            --ledger-gold: #D97706;
+            --deep-ink: #111827;
+            --warm-gray: #6B7280;
+            --parchment: #FFFBEB;
+            --white: #FFFFFF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--deep-ink);
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Nav */
+        nav {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            background: var(--white);
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--trust-blue); text-decoration: none; }
+        .logo span { color: var(--verification-green); }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { color: var(--warm-gray); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--deep-ink); }
+        .btn-primary {
+            background: var(--trust-blue);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover { background: var(--trust-blue-light); }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0 80px;
+            background: linear-gradient(180deg, var(--parchment) 0%, var(--white) 100%);
+        }
+        .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-content h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--trust-blue);
+        }
+        .hero-content p {
+            font-size: 18px;
+            color: var(--warm-gray);
+            margin-bottom: 32px;
+        }
+        .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-secondary {
+            background: transparent;
+            color: var(--trust-blue);
+            padding: 10px 20px;
+            border: 1px solid var(--trust-blue);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover { background: var(--trust-blue); color: var(--white); }
+        .hero-visual {
+            background: var(--trust-blue);
+            border-radius: 16px;
+            padding: 40px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+        .verification-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(5, 150, 105, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .verification-badge .check { color: var(--verification-green); }
+        .hero-visual h3 { font-size: 24px; margin-bottom: 16px; }
+        .hero-visual p { opacity: 0.8; font-size: 14px; }
+
+        /* Trust Bar */
+        .trust-bar {
+            padding: 40px 0;
+            background: var(--deep-ink);
+            color: var(--white);
+            text-align: center;
+        }
+        .trust-bar p { font-size: 14px; opacity: 0.7; margin-bottom: 24px; }
+        .trust-logos { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; opacity: 0.6; }
+        .trust-logos span { font-size: 14px; font-weight: 500; }
+
+        /* Value Props */
+        .value-props { padding: 100px 0; }
+        .value-props h2 { font-size: 36px; text-align: center; margin-bottom: 16px; color: var(--trust-blue); }
+        .value-props > .container > p { text-align: center; color: var(--warm-gray); margin-bottom: 60px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .props-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .prop {
+            padding: 32px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 12px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .prop:hover { border-color: var(--trust-blue); box-shadow: 0 4px 20px rgba(30, 64, 175, 0.1); }
+        .prop-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--parchment);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .prop h3 { font-size: 18px; margin-bottom: 12px; }
+        .prop p { color: var(--warm-gray); font-size: 14px; }
+
+        /* Comparison */
+        .comparison {
+            padding: 100px 0;
+            background: var(--parchment);
+        }
+        .comparison h2 { font-size: 36px; text-align: center; margin-bottom: 60px; color: var(--trust-blue); }
+        .comparison-table {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .comparison-row:last-child { border-bottom: none; }
+        .comparison-cell { padding: 20px 24px; font-size: 14px; }
+        .comparison-header { background: var(--trust-blue); color: var(--white); font-weight: 600; }
+        .comparison-label { font-weight: 500; background: rgba(0,0,0,0.02); }
+        .yes { color: var(--verification-green); font-weight: 500; }
+        .no { color: #DC2626; }
+        .partial { color: var(--ledger-gold); }
+
+        /* CTA */
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+        }
+        .cta h2 { font-size: 36px; margin-bottom: 16px; color: var(--trust-blue); }
+        .cta p { color: var(--warm-gray); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 40px;
+            background: var(--deep-ink);
+            color: var(--white);
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand p { color: rgba(255,255,255,0.6); font-size: 14px; margin-top: 16px; }
+        .footer-col h4 { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+        .footer-col a { display: block; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; margin-bottom: 12px; }
+        .footer-col a:hover { color: var(--white); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; color: rgba(255,255,255,0.4); font-size: 12px; }
+        .footer-bottom a { color: rgba(255,255,255,0.6); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero .container { grid-template-columns: 1fr; }
+            .hero-visual { display: none; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .comparison-row { grid-template-columns: 1fr; }
+            .comparison-cell { border-bottom: 1px solid rgba(0,0,0,0.05); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">Ledger<span>Well</span></a>
+            <div class="nav-links">
+                <a href="#platform">Platform</a>
+                <a href="#partners">Partners</a>
+                <a href="#comparison">Why Us</a>
+                <a href="mailto:partners@ledgerwell.io" class="btn-primary">Partner With Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Trust, Verified.</h1>
+                <p>Production-ready trade verification infrastructure that unlocks finance for African commerce. We make trust programmable.</p>
+                <div class="hero-cta">
+                    <a href="mailto:partners@ledgerwell.io" class="btn-primary">Request Partnership</a>
+                    <a href="#platform" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="verification-badge">
+                    <span class="check">✓</span>
+                    <span>Blockchain Verified</span>
+                </div>
+                <h3>Ethiopian Coffee Export</h3>
+                <p>Transaction verified via multi-oracle consensus. Financing unlocked in 24 hours instead of 30 days.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-bar">
+        <div class="container">
+            <p>DESIGNED FOR INTEGRATION WITH</p>
+            <div class="trust-logos">
+                <span>Afreximbank</span>
+                <span>PAPSS</span>
+                <span>AFTRAF</span>
+                <span>ECX</span>
+                <span>MANSA</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="value-props" id="platform">
+        <div class="container">
+            <h2>African trade, blockchain-verified</h2>
+            <p>While others promise solutions for 2027-2028, we're verifying transactions today.</p>
+            <div class="props-grid">
+                <div class="prop">
+                    <div class="prop-icon">🌍</div>
+                    <h3>African-Led</h3>
+                    <p>Ethiopian-founded with deep understanding of African trade realities. Not another Western solution imposed on Africa.</p>
+                </div>
+                <div class="prop">
+                    <div class="prop-icon">⚡</div>
+                    <h3>Production Ready Now</h3>
+                    <p>750+ active connectors in production today. Deploy verification infrastructure immediately, not years from now.</p>
+                </div>
+                <div class="prop">
+                    <div class="prop-icon">🏦</div>
+                    <h3>Trade Finance Focus</h3>
+                    <p>Verification that unlocks financing decisions. Not just document digitization—real trade finance enablement.</p>
+                </div>
+                <div class="prop">
+                    <div class="prop-icon">🔐</div>
+                    <h3>Multi-Oracle Consensus</h3>
+                    <p>Proven Ethereum architecture with multi-oracle verification for reliability that single-source solutions cannot match.</p>
+                </div>
+                <div class="prop">
+                    <div class="prop-icon">✅</div>
+                    <h3>Sanctions Compliant</h3>
+                    <p>OFAC and UN sanctions compliance built-in. AML/KYC ready for institutional deployment.</p>
+                </div>
+                <div class="prop">
+                    <div class="prop-icon">🤝</div>
+                    <h3>Partnership Oriented</h3>
+                    <p>We enable African institutions, we don't replace them. Designed to integrate with existing systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison" id="comparison">
+        <div class="container">
+            <h2>Production Reality vs. Promises</h2>
+            <div class="comparison-table">
+                <div class="comparison-row">
+                    <div class="comparison-cell comparison-header">Capability</div>
+                    <div class="comparison-cell comparison-header">LedgerWell</div>
+                    <div class="comparison-cell comparison-header">Others (2027-28)</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell comparison-label">Production Status</div>
+                    <div class="comparison-cell"><span class="yes">✓ Live Today</span></div>
+                    <div class="comparison-cell"><span class="no">2-3 Years Out</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell comparison-label">Trade Finance Integration</div>
+                    <div class="comparison-cell"><span class="yes">✓ Deep Integration</span></div>
+                    <div class="comparison-cell"><span class="no">Document Focus Only</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell comparison-label">African Leadership</div>
+                    <div class="comparison-cell"><span class="yes">✓ Ethiopian-Founded</span></div>
+                    <div class="comparison-cell"><span class="no">European Governance</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell comparison-label">Active Connectors</div>
+                    <div class="comparison-cell"><span class="yes">750+</span></div>
+                    <div class="comparison-cell"><span class="partial">In Development</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell comparison-label">Sanctions Compliance</div>
+                    <div class="comparison-cell"><span class="yes">✓ OFAC/UN Ready</span></div>
+                    <div class="comparison-cell"><span class="no">Not Addressed</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="partners">
+        <div class="container">
+            <h2>Ready to unlock African trade finance?</h2>
+            <p>Partner with us to bring production-ready verification to your institution.</p>
+            <a href="mailto:partners@ledgerwell.io" class="btn-primary">Start Partnership Discussion</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">Ledger<span>Well</span></a>
+                    <p>Trust, Verified. African trade infrastructure for the future.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <a href="#platform">Overview</a>
+                    <a href="#comparison">Why LedgerWell</a>
+                    <a href="mailto:partners@ledgerwell.io">Request Demo</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="mailto:press@ledgerwell.io">Press</a>
+                    <a href="mailto:partners@ledgerwell.io">Partners</a>
+                    <a href="mailto:careers@ledgerwell.io">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <a href="mailto:info@ledgerwell.io">info@ledgerwell.io</a>
+                    <a href="mailto:support@ledgerwell.io">support@ledgerwell.io</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LedgerWell LLC. A joint venture of <a href="https://daedarch.ai">DaedArch Corporation</a>.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

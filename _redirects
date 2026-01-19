@@ -1,0 +1,5 @@
+# Redirect www to root
+https://www.ledgerwell.io/* https://ledgerwell.io/:splat 301!
+# Redirect .ai to .io
+https://ledgerwell.ai/* https://ledgerwell.io/:splat 301!
+https://www.ledgerwell.ai/* https://ledgerwell.io/:splat 301!
